@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>타로 상담 예약</title>
+</head>
+<body>
+    <h2>타로 상담 예약하기</h2>
+    <form id="tarotForm">
+        닉네임: <input type="text" id="nickname" required><br><br>
+        상세내용: <input type="text" id="detail" required><br><br>
+        <button type="submit">예약하기</button>
+    </form>
+
+    <script>
+        document.getElementById('tarotForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const data = {
+                nickname: document.getElementById('nickname').value,
+                detail: document.getElementById('detail').value
+            };
+
+            fetch('https://script.google.com/macros/s/AKfycbx5zALip1qrG_4fzlapc2v2u8mFFgSpwR7-7hm989w8uk3hVtY5DsnysudYHOp_5MDVrQ/exec', {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            }).then(() => {
+                alert('예약이 완료되었습니다!');
+                document.getElementById('tarotForm').reset();
+            });
+        });
+    </script>
+</body>
+</html>
